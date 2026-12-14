@@ -4,26 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rehab band 3D model</title>
-<meta name="claude:search" content="Interactive 3D model of a compact motion-tracking band for physiotherapy exercises, shown as a 3D-printed prototype and as a finished product. Drag to rotate, zoom, and switch between assembled and exploded views with every part numbered and labelled: main board, motion sensor, battery, vibration motor, case, seal and strap. Tapping a part opens its specifications, approximate price and links to Indian electronics shops. A worst-case cost breakdown covers the prototype and the product, and a comparison table sets the band against existing rehab products. Works like an exploded-view product render or hardware teardown diagram.">
+<meta name="claude:search" content="Interactive 3D model of a compact motion-tracking band for physiotherapy exercises, shown as a 3D-printed prototype and as a finished product, laid out like an engineering datasheet with a blue title strip and a light and dark mode switch. Drag to rotate and pull the band apart into an exploded view; tapping a numbered part opens its specifications, price, worst-case cost and links to Indian electronics shops. Includes a worst-case cost breakdown and a comparison table against existing rehab products. Works like a hardware teardown or product spec sheet.">
+<script>try{const t=localStorage.getItem('rb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#4b5761,#a8b5be);--red:light-dark(#e3120b,#ff4b3e);--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#17252c);--stage:light-dark(#e3ecf0,#142229);--rule:light-dark(#c6d3d9,#2b3c45);--chip:light-dark(#ffffff,#1d2e36)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf6);--mute:light-dark(#4d5568,#9ba4bf);--acc:light-dark(#1240e0,#8aa2ff);--accbg:light-dark(#1240e0,#3558f0);--strip:light-dark(#1240e0,#14246a);--zone:light-dark(#eef2ff,#10162b);--stage:light-dark(#eef2ff,#0f152c);--rule:light-dark(#cfd6ea,#262f4c);--chip:light-dark(#ffffff,#161d38);--bar2:light-dark(#0b0d12,#c7cde0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(22px,3.4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+html{scroll-padding-top:12px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums;transition:background .25s,color .25s}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-header{position:relative;padding-bottom:8px}
-.tab{position:absolute;top:0;left:max(5vw,16px);width:44px;height:8px;background:var(--red)}
-h1{font:600 clamp(32px,4.6vw,50px)/1.05 "Source Serif 4",Georgia,serif;margin:14px 0 10px;letter-spacing:-.01em}
-h2{font:600 clamp(24px,3vw,34px)/1.1 "Source Serif 4",Georgia,serif;margin:0 0 14px}
+h1,h2,.big{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.015em}
+header{background:var(--strip);color:#fff;padding-block:20px 22px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0;flex:1 1 auto}
+header p{margin:10px 0 0;max-width:60ch;color:#e3e9ff;font-size:17px}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+nav{display:flex;overflow-x:auto}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 10px;color:#fff;text-decoration:none;font-weight:500;font-size:15px;border-bottom:2px solid transparent}
+nav a:hover{border-bottom-color:#fff}
+nav a:focus-visible,#theme:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#theme{display:inline-flex;align-items:center;gap:8px;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.6)}
+#theme:hover{background:rgba(255,255,255,.14)}
+#theme i{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.spec{display:flex;flex-wrap:wrap;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0}
+.spec div{flex:1 1 150px;background:var(--bg);padding:10px 14px 12px}
+.spec dt{font-size:13px;color:var(--mute)}
+.spec dd{margin:2px 0 0;font-weight:500;font-size:15px;line-height:1.35}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.08;margin:0 0 12px;padding-top:14px;border-top:2px solid var(--ink)}
 .lede{max-width:68ch;color:var(--mute);margin:0;font-size:17px}
-.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"stage ctrl" "stage fine" "stage parts";grid-template-rows:auto auto 1fr;gap:12px 20px;align-items:start;padding-top:8px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"stage ctrl" "stage fine" "stage parts";grid-template-rows:auto auto 1fr;gap:12px 20px;align-items:start}
 #stage{grid-area:stage}#ctrl{grid-area:ctrl}#fine{grid-area:fine}#parts{grid-area:parts}
-#ctrl,#fine,#parts{background:var(--panel);border-radius:6px;padding:12px 14px}
+#ctrl,#fine,#parts{border:1px solid var(--rule);background:var(--bg);padding:12px 14px}
 #ctrl{display:flex;flex-wrap:wrap;gap:10px}
 #ctrl .seg,#ctrl .row{flex:1 1 100%;margin:0}
 #fine{display:flex;flex-wrap:wrap;gap:0 16px}
@@ -32,52 +48,50 @@ h2{font:600 clamp(24px,3vw,34px)/1.1 "Source Serif 4",Georgia,serif;margin:0 0 1
 @media(max-width:900px){
   .main{grid-template-columns:minmax(0,1fr);grid-template-areas:"ctrl" "stage" "fine" "parts";grid-template-rows:auto}
   #ctrl .seg{flex:1 1 220px}#ctrl .row{flex:1 1 260px}
-  .copy{flex:1 1 100%}
 }
-#stage{position:relative;height:clamp(360px,66vh,720px);height:clamp(340px,62svh,720px);background:var(--stage);border-radius:6px;overflow:hidden;touch-action:none}
+#stage{position:relative;height:clamp(340px,62svh,720px);background:var(--stage);border:1px solid var(--rule);overflow:hidden;touch-action:none;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:40px 40px;background-position:-1px -1px}
 @media(min-width:901px){#stage{height:clamp(460px,72vh,760px)}}
-#cap{position:absolute;left:10px;right:10px;bottom:10px;background:var(--chip);border-radius:6px;padding:8px 12px;font-size:14px;line-height:1.4;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-#cap b{display:block;color:var(--red);font-weight:600}
+#cap{position:absolute;left:10px;right:10px;bottom:10px;background:var(--chip);border:1px solid var(--rule);padding:8px 12px;font-size:14px;line-height:1.4;pointer-events:none}
+#cap b{display:block;color:var(--acc);font-weight:600}
 #cap[hidden]{display:none}
-#cap button{pointer-events:auto;display:block;margin-top:8px;min-height:40px;font-size:14px;border-color:var(--red);color:var(--red);background:transparent}
-.det{padding:4px 4px 16px 40px}
+#cap button{pointer-events:auto;display:block;margin-top:8px;min-height:40px;font-size:14px;border-color:var(--acc);color:var(--acc);background:transparent}
+.det{padding:4px 4px 16px 38px}
 .det[hidden]{display:none}
 .det h4{font:600 13px Inter,sans-serif;color:var(--mute);margin:12px 0 6px}
 .det dl{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px;line-height:1.4}
 .det dt{color:var(--mute)}.det dd{margin:0}
-.price{margin:10px 0 0;font-weight:600;font-size:15px;color:var(--red)}
+.price{margin:10px 0 0;font-weight:600;font-size:15px;color:var(--acc)}
 .made{margin:4px 0 0;font-size:13px;color:var(--mute)}
 .buy{display:grid;gap:6px}
-.buy a{display:block;padding:9px 12px;min-height:44px;border:1px solid var(--rule);border-radius:6px;background:var(--chip);color:var(--ink);text-decoration:none;line-height:1.35}
-.buy a:hover{border-color:var(--red)}
-.buy a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
-.buy a b{display:block;font-size:14px;color:var(--slate)}
+.buy a{display:block;padding:9px 12px;min-height:44px;border:1px solid var(--rule);background:var(--chip);color:var(--ink);text-decoration:none;line-height:1.35}
+.buy a:hover{border-color:var(--acc)}
+.buy a b{display:block;font-size:14px;color:var(--acc)}
 .buy a span{display:block;font-size:13px;color:var(--mute)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media(max-width:420px){.det{padding-left:4px}.det dl{grid-template-columns:minmax(0,1fr)}.det dd{margin-bottom:6px}}
-html{scroll-padding-top:12px}
-.costs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
-.cbox{background:var(--panel);border-radius:6px;padding:18px clamp(14px,2.5vw,26px)}
-.cbox h3{font:600 17px Inter,sans-serif;margin:0}
+.costs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;margin-top:22px}
+.cbox{border:1px solid var(--rule);padding:18px clamp(14px,2.5vw,26px)}
+.cbox h3{font:600 16px Inter,sans-serif;margin:0;color:var(--mute)}
 .cbox h4{font:600 15px Inter,sans-serif;margin:26px 0 10px;padding-top:16px;border-top:1px solid var(--rule)}
-.big{font:600 clamp(34px,5vw,48px)/1.05 "Source Serif 4",Georgia,serif;color:var(--red);margin:6px 0 16px}
+.big{font-size:clamp(36px,5vw,52px);line-height:1.05;color:var(--acc);margin:4px 0 18px}
 .crow{margin-bottom:10px}
 .crow p{display:flex;justify-content:space-between;gap:12px;margin:0 0 3px;font-size:15px}
 .crow b{font-weight:600;white-space:nowrap}
-.crow i{display:block;height:8px;border-radius:2px;background:var(--slate)}
+.crow i{display:block;height:6px;background:var(--acc)}
 .crow small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 .sum{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 0;padding-top:12px;border-top:2px solid var(--ink);font-size:16px}
-.sum b{color:var(--red);font-size:20px}
+.sum b{color:var(--acc);font-size:20px}
 .worst{margin:2px 0 0;font-size:14px;color:var(--ink)}
 li .worst b{display:inline;font-size:14px}
-.tbl{overflow-x:auto}
+.tbl{overflow-x:auto;margin-top:20px}
 table{width:100%;min-width:900px;border-collapse:collapse;font-size:14px;line-height:1.45}
 th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
 thead th{font-weight:600;font-size:14px;border-bottom:2px solid var(--ink)}
 tbody td:first-child{font-weight:600;width:12em}
-th.o,td.o{background:color-mix(in srgb,var(--red) 9%,var(--bg))}
-th.o{color:var(--red)}
-.note a{color:var(--slate)}
-@media(max-width:600px){table{min-width:0;font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:2px solid var(--rule)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-weight:500}.stack td:first-child{padding-inline-start:0;width:auto;font-size:16px}.stack td:first-child::before{content:none}.stack td.o{padding:6px 8px 6px 8.5em;border-radius:4px}.stack td.o::before{margin-inline-start:-8em}}
+th.o,td.o{background:color-mix(in srgb,var(--acc) 11%,var(--bg))}
+th.o{color:var(--acc)}
+.note a{color:var(--acc)}
+@media(max-width:600px){table{min-width:0;font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:2px solid var(--rule)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-weight:500}.stack td:first-child{padding-inline-start:0;width:auto;font-size:16px}.stack td:first-child::before{content:none}.stack td.o{padding:6px 8px 6px 8.5em}.stack td.o::before{margin-inline-start:-8em}}
 .hint{transition:opacity .4s}
 .hint.gone{opacity:0}
 @media(hover:none){.mouse{display:none}}@media(hover:hover){.touch{display:none}}
@@ -85,53 +99,66 @@ th.o{color:var(--red)}
 #cv:active{cursor:grabbing}
 #ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;font:500 13px Inter,system-ui,sans-serif}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);padding:20px;text-align:center}
-.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--stage) 80%,transparent);padding:4px 8px;border-radius:4px;pointer-events:none}
-.dims{position:absolute;right:12px;top:10px;font-size:13px;color:var(--ink);background:var(--chip);padding:5px 10px;border-radius:4px;pointer-events:none}
-aside{background:var(--panel);border-radius:6px;padding:16px}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--chip);border-radius:6px;padding:4px;gap:4px;margin-bottom:14px}
-button{font:500 15px Inter,system-ui,sans-serif;color:var(--ink);background:var(--chip);border:1px solid var(--rule);border-radius:6px;min-height:44px;padding:8px 12px;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute);background:var(--chip);padding:4px 8px;pointer-events:none}
+.dims{position:absolute;right:12px;top:10px;font-size:13px;color:var(--ink);background:var(--chip);border:1px solid var(--rule);padding:5px 10px;pointer-events:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);padding:3px;gap:3px;margin-bottom:14px}
+button{font:500 15px Inter,system-ui,sans-serif;color:var(--ink);background:var(--chip);border:1px solid var(--rule);border-radius:2px;min-height:44px;padding:8px 12px;cursor:pointer}
 .seg button{border:0;background:transparent}
-.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.seg button[aria-pressed=true]{background:var(--accbg);color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .row button{flex:1 1 90px}
-.row button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.row button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:var(--zone)}
 label{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px}
-input[type=range]{flex:1;accent-color:var(--red);height:44px}
-input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
+input[type=range]{flex:1;accent-color:var(--accbg);height:44px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--accbg)}
 ul{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--rule)}
-li button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:10px 2px;min-height:44px}
-li button[aria-pressed=true]{background:var(--chip)}
+li button{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:10px 2px;min-height:44px}
+li button[aria-pressed=true]{background:var(--zone)}
 li b{display:block;font-weight:600;font-size:15px}
 li span{display:block;color:var(--mute);font-size:13px;line-height:1.4}
-.n{width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font:600 13px/24px Inter,sans-serif;text-align:center}
+.n{width:22px;height:22px;background:var(--accbg);color:#fff;font:600 13px/22px Inter,sans-serif;text-align:center;margin-top:1px}
 .note{font-size:13px;color:var(--mute);margin:10px 0 0}
-.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px;margin-top:20px}
 .bars div{margin-bottom:14px}
 .bars p{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between;gap:12px}
-.bars i{display:block;height:14px;border-radius:3px;background:var(--slate)}
-.bars i.r{background:var(--red)}
+.bars i{display:block;height:12px;background:var(--bar2)}
+.bars i.r{background:var(--acc)}
 .bars h3,.chg h3{font:600 17px Inter,sans-serif;margin:0 0 12px}
 .chg ol{margin:0;padding-left:20px}
 .chg li{margin-bottom:8px}
 .key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:12px}
-.key s{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--slate);vertical-align:-1px;margin-right:6px;text-decoration:none}
-.key s.r{background:var(--red)}
-.alt{background:var(--panel)}
+.key s{display:inline-block;width:12px;height:12px;background:var(--bar2);vertical-align:-1px;margin-right:6px;text-decoration:none}
+.key s.r{background:var(--acc)}
+.alt{background:var(--zone)}
+.alt h2{border-top-color:var(--ink)}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:13px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="band">
-  <div class="tab"></div>
   <div class="wrap">
-    <h1>Rehab band 3D model</h1>
-    <p class="lede">The motion-tracking band in two stages: a 3D-printed prototype built from ready-made boards, and the compact finished product on a custom circuit board. Drag to rotate, then pull it apart to see every part.</p>
+    <div class="top">
+      <h1>Rehab band 3D model</h1>
+      <div class="tools">
+        <nav class="scroll" aria-label="Sections"><a href="#model">Model</a><a href="#cost">Cost</a><a href="#size">Size</a><a href="#compare">Compare</a></nav>
+        <button id="theme" type="button"><i aria-hidden="true"></i><span>Dark mode</span></button>
+      </div>
+    </div>
+    <p>A motion-tracking band for physio exercises at home, as a 3D-printed prototype and as the finished product. Pull it apart and tap any part for specs and where to buy it.</p>
   </div>
 </header>
 
-<section class="band" style="padding-top:0">
-  <div class="wrap main">
+<section class="band" id="model">
+  <div class="wrap">
+    <dl class="spec" style="margin-bottom:20px">
+      <div><dt>Stage</dt><dd>Concept; prototype next</dd></div>
+      <div><dt>Motion sensor</dt><dd>9-axis, angles worked out on the chip</dd></div>
+      <div><dt>Radio</dt><dd>Bluetooth LE 5 to the phone</dd></div>
+      <div><dt>Feedback</dt><dd>Vibration on the band, guidance on the phone</dd></div>
+      <div><dt>Worn on</dt><dd>Wrist, arm, thigh or shin</dd></div>
+    </dl>
+  <div class="main">
     <div id="stage">
       <div id="load">Loading the 3D viewer…</div>
       <canvas id="cv" aria-label="3D model of the band. Drag to rotate."></canvas>
@@ -158,16 +185,17 @@ li span{display:block;color:var(--mute);font-size:13px;line-height:1.4}
     </div>
     <div id="parts">
       <ul id="list" style="margin-top:0;border-top:0"></ul>
-      <p class="note">Tap any part to see its specifications and where to buy it. Prices are approximate, taken from Indian shop listings in December 2026, and change often. Some shops show a security check before the page opens.</p>
+      <p class="note">Prices are approximate, from Indian shop listings in December 2026, and change often. Some shops show a security check before the page opens.</p>
       <p class="note">Shapes and proportions are close to the real parts but approximate. Wires are left out for clarity.</p>
     </div>
+  </div>
   </div>
 </section>
 
 <section class="band" id="cost">
   <div class="wrap">
-    <h2>Worst case, one prototype costs about ₹7,000 and the first product units about ₹9,100 each</h2>
-    <p class="lede" style="margin-bottom:22px">Every price is the highest we found at Indian shops in December 2026, plus shipping, GST and small parts, so real costs should come in lower. The product costs more per unit at first because small batches of custom boards are expensive; the price drops sharply once it is made in volume.</p>
+    <h2>Cost, worst case</h2>
+    <p class="lede">The highest prices we found at Indian shops in December 2026, plus shipping, GST and small parts, so real costs should come in lower. The first product units cost more than the prototype because small batches of custom boards are expensive; that drops sharply in volume.</p>
     <div class="costs">
       <div class="cbox">
         <h3>Prototype: one band</h3>
@@ -190,9 +218,9 @@ li span{display:block;color:var(--mute);font-size:13px;line-height:1.4}
   </div>
 </section>
 
-<section class="band alt">
+<section class="band alt" id="size">
   <div class="wrap">
-    <h2>The product is about a third the size of the prototype</h2>
+    <h2>The product is about a third the size</h2>
     <div class="cmp">
       <div class="bars">
         <div class="key"><span><s></s>Prototype</span><span><s class="r"></s>Product</span></div>
@@ -215,15 +243,15 @@ li span{display:block;color:var(--mute);font-size:13px;line-height:1.4}
 
 <section class="band" id="compare">
   <div class="wrap">
-    <h2>Among the products we found, none combines one band, the patient’s own physio and an Indian price</h2>
-    <p class="lede" style="margin-bottom:20px">How our band compares with the rehab products already on the market. Facts about other products come from their public pages, manuals and news coverage; “not public” means we couldn’t find it.</p>
+    <h2>How it compares</h2>
+    <p class="lede">None of the rehab products we found combines one band, the patient’s own physio and an Indian price. Facts about them come from their public pages, manuals and news coverage; “not public” means we couldn’t find it.</p>
     <div class="tbl">
       <table class="stack">
         <thead><tr><th>What we compared</th><th>Sword Health</th><th>Hinge Health</th><th>Zimmer Biomet mymobility</th><th>Ashva Fitknees (India)</th><th class="o">Our band</th></tr></thead>
         <tbody id="cmp"></tbody>
       </table>
     </div>
-    <div class="cmp" style="margin-top:28px">
+    <div class="cmp" style="margin-top:32px">
       <div class="chg">
         <h3>Where we are stronger</h3>
         <ol>
@@ -246,6 +274,8 @@ li span{display:block;color:var(--mute);font-size:13px;line-height:1.4}
     <p class="note">Sources: <a href="https://edge-content-cdn.swordhealth.com/DT_IFUPEU_08_b9efea6aef/DT_IFUPEU_08_b9efea6aef.pdf" target="_blank" rel="noopener">Sword instructions for use</a>, <a href="https://www.utahbusiness.com/?p=74813" target="_blank" rel="noopener">Utah Business on Sword</a>, <a href="https://meet.swordhealth.com/thrive/blueshield" target="_blank" rel="noopener">Sword via Highmark</a>, <a href="https://www.mobihealthnews.com/news/digital-physical-therapy-tool-improved-knee-patients-recovery" target="_blank" rel="noopener">MobiHealthNews on Sword studies</a>, <a href="https://research.contrary.com/company/hingehealth" target="_blank" rel="noopener">Contrary on Hinge Health</a>, <a href="https://hingehealth.com/" target="_blank" rel="noopener">Hinge Health</a>, <a href="https://www.zimmerbiomet.com/medical-professionals/zb-edge/mymobility.html" target="_blank" rel="noopener">Zimmer Biomet mymobility</a>, <a href="https://investor.zimmerbiomet.com/news-and-events/news/2022/11-05-2022-120028573" target="_blank" rel="noopener">Zimmer Biomet trial results</a>, <a href="https://www.yourstory.com/2021/08/hyderabad-based-startup-ashva-weatech-wearable-technology" target="_blank" rel="noopener">YourStory on Ashva</a>, <a href="https://www.indiascienceandtechnology.gov.in/node/187258" target="_blank" rel="noopener">India Science and Technology portal</a>.</p>
   </div>
 </section>
+
+<footer class="band" style="padding-block:20px"><div class="wrap">Rehab band project · prices and facts checked December 2026</div></footer>
 
 <script>
 {
@@ -279,6 +309,11 @@ document.getElementById('t-proto').textContent=inr(tot(C.proto));
 document.getElementById('t-proto2').textContent=inr(tot(C.proto2));
 document.getElementById('t-prod').textContent=inr(tot(C.prod))+' per unit';
 document.getElementById('t-prod2').textContent=lakh(tot(C.prod2));
+const root=document.documentElement,tb=document.getElementById('theme'),mq=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
+const lbl=()=>{tb.querySelector('span').textContent=isDark()?'Light mode':'Dark mode'};
+tb.onclick=()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('rb-theme',t)}catch(err){}lbl()};
+mq.addEventListener('change',lbl);new MutationObserver(lbl).observe(root,{attributes:true,attributeFilter:['data-theme']});lbl();
 document.getElementById('cmp').innerHTML=R.map(r=>'<tr>'+r.map((c,i)=>`<td data-l="${e(H[i])}"${i===5?' class="o"':''}>${e(c)}</td>`).join('')+'</tr>').join('');
 }
 </script>
@@ -318,7 +353,7 @@ const M={
   wireR:S(0xd0312d),wireB:S(0x202225),velcro:S(0x2a2d31,{roughness:1}),velcro2:S(0x3a3e43,{roughness:1}),
   shell:S(0x2b3036,{roughness:.42,metalness:.1}),
   cover:new T.MeshPhysicalMaterial({color:0x2a2f35,roughness:.28,metalness:.1,clearcoat:1,clearcoatRoughness:.12}),
-  sil:S(0xe3120b,{roughness:.75}),grey:S(0xb9c2c8,{roughness:.6}),
+  sil:S(0xc9ced8,{roughness:.75}),grey:S(0xb9c2c8,{roughness:.6}),
   glow:S(0xff4b3e,{emissive:0xff2a1a,emissiveIntensity:.9,roughness:.3}),
   lens:S(0x0d0f11,{roughness:.2})
 };
@@ -452,7 +487,7 @@ function renderList(){
 }
 function select(i){
   sel=(i===sel)?-1:i;
-  MODELS[cur].parts.forEach((p,j)=>p.g.traverse(o=>{if(o.isMesh&&o.material.emissive&&!o.material.userData.glow){o.material.emissive.setHex(j===sel?0xe3120b:0);o.material.emissiveIntensity=j===sel?.35:1}}));
+  MODELS[cur].parts.forEach((p,j)=>p.g.traverse(o=>{if(o.isMesh&&o.material.emissive&&!o.material.userData.glow){o.material.emissive.setHex(j===sel?0x1240e0:0);o.material.emissiveIntensity=j===sel?.45:1}}));
   list.querySelectorAll('button[data-i]').forEach(b=>{const on=+b.dataset.i===sel;b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-expanded',String(on));$('#det-'+b.dataset.i).hidden=!on});
   const cap=$('#cap');
   if(sel<0)cap.hidden=true;
@@ -510,11 +545,11 @@ function labels(e){
       g.forEach(p=>{p.ly=Math.max(p.y,last+26,18);last=p.ly});
       let over=last-(h-40);if(over>0)for(let k=g.length-1;k>=0;k--){g[k].ly-=over;if(k>0&&g[k].ly-g[k-1].ly>=26)over=0;else over=Math.max(0,over)}
       g.forEach(p=>{const tx=side?w-14:14,lw=p.name.length*7.1+10,ex=side?w-14-lw:14+lw,hl=p.i===sel;
-        out+=`<g opacity="${p.o.toFixed(2)}"><polyline points="${p.x},${p.y} ${(p.x+ex)/2},${p.ly} ${ex},${p.ly}" fill="none" stroke="${hl?'var(--red)':'var(--mute)'}" stroke-width="1"/>`+
-        `<text x="${tx}" y="${p.ly+4}" text-anchor="${side?'end':'start'}" fill="${hl?'var(--red)':'var(--ink)'}" font-weight="${hl?600:500}">${esc(p.name)}</text></g>`});
+        out+=`<g opacity="${p.o.toFixed(2)}"><polyline points="${p.x},${p.y} ${(p.x+ex)/2},${p.ly} ${ex},${p.ly}" fill="none" stroke="${hl?'var(--acc)':'var(--mute)'}" stroke-width="1"/>`+
+        `<text x="${tx}" y="${p.ly+4}" text-anchor="${side?'end':'start'}" fill="${hl?'var(--acc)':'var(--ink)'}" font-weight="${hl?600:500}">${esc(p.name)}</text></g>`});
     });
   }
-  pts.forEach(p=>{out+=`<g opacity="${p.o.toFixed(2)}"><circle cx="${p.x}" cy="${p.y}" r="11" fill="var(--red)" stroke="var(--stage)" stroke-width="2"/><text x="${p.x}" y="${p.y+4.5}" text-anchor="middle" fill="#fff" font-weight="600">${p.i+1}</text></g>`});
+  pts.forEach(p=>{out+=`<g opacity="${p.o.toFixed(2)}"><rect x="${p.x-11}" y="${p.y-11}" width="22" height="22" fill="var(--accbg)" stroke="var(--stage)" stroke-width="2"/><text x="${p.x}" y="${p.y+4.5}" text-anchor="middle" fill="#fff" font-weight="600">${p.i+1}</text></g>`});
   ov.innerHTML=out;
 }
 
