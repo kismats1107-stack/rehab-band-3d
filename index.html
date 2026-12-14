@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rehab band 3D model</title>
+<meta name="claude:search" content="Interactive 3D model of a compact motion-tracking band for physiotherapy exercises, shown as a 3D-printed prototype and as a finished product. Drag to rotate, zoom, and switch between assembled and exploded views with every part numbered and labelled: main board, motion sensor, battery, vibration motor, case, seal and strap. Tapping a part opens its specifications, approximate price and links to Indian electronics shops. A worst-case cost breakdown covers the prototype and the product, and a comparison table sets the band against existing rehab products. Works like an exploded-view product render or hardware teardown diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#4b5761,#a8b5be);--red:light-dark(#e3120b,#ff4b3e);--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#17252c);--stage:light-dark(#e3ecf0,#142229);--rule:light-dark(#c6d3d9,#2b3c45);--chip:light-dark(#ffffff,#1d2e36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:relative;padding-bottom:8px}
+.tab{position:absolute;top:0;left:max(5vw,16px);width:44px;height:8px;background:var(--red)}
+h1{font:600 clamp(32px,4.6vw,50px)/1.05 "Source Serif 4",Georgia,serif;margin:14px 0 10px;letter-spacing:-.01em}
+h2{font:600 clamp(24px,3vw,34px)/1.1 "Source Serif 4",Georgia,serif;margin:0 0 14px}
+.lede{max-width:68ch;color:var(--mute);margin:0;font-size:17px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"stage ctrl" "stage fine" "stage parts";grid-template-rows:auto auto 1fr;gap:12px 20px;align-items:start;padding-top:8px}
+#stage{grid-area:stage}#ctrl{grid-area:ctrl}#fine{grid-area:fine}#parts{grid-area:parts}
+#ctrl,#fine,#parts{background:var(--panel);border-radius:6px;padding:12px 14px}
+#ctrl{display:flex;flex-wrap:wrap;gap:10px}
+#ctrl .seg,#ctrl .row{flex:1 1 100%;margin:0}
+#fine{display:flex;flex-wrap:wrap;gap:0 16px}
+#fine label:first-child{flex:1 1 200px}
+.copy{flex:1 1 100%;font-size:14px;min-height:40px}
+@media(max-width:900px){
+  .main{grid-template-columns:minmax(0,1fr);grid-template-areas:"ctrl" "stage" "fine" "parts";grid-template-rows:auto}
+  #ctrl .seg{flex:1 1 220px}#ctrl .row{flex:1 1 260px}
+  .copy{flex:1 1 100%}
+}
+#stage{position:relative;height:clamp(360px,66vh,720px);height:clamp(340px,62svh,720px);background:var(--stage);border-radius:6px;overflow:hidden;touch-action:none}
+@media(min-width:901px){#stage{height:clamp(460px,72vh,760px)}}
+#cap{position:absolute;left:10px;right:10px;bottom:10px;background:var(--chip);border-radius:6px;padding:8px 12px;font-size:14px;line-height:1.4;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+#cap b{display:block;color:var(--red);font-weight:600}
+#cap[hidden]{display:none}
+#cap button{pointer-events:auto;display:block;margin-top:8px;min-height:40px;font-size:14px;border-color:var(--red);color:var(--red);background:transparent}
+.det{padding:4px 4px 16px 40px}
+.det[hidden]{display:none}
+.det h4{font:600 13px Inter,sans-serif;color:var(--mute);margin:12px 0 6px}
+.det dl{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px;line-height:1.4}
+.det dt{color:var(--mute)}.det dd{margin:0}
+.price{margin:10px 0 0;font-weight:600;font-size:15px;color:var(--red)}
+.made{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.buy{display:grid;gap:6px}
+.buy a{display:block;padding:9px 12px;min-height:44px;border:1px solid var(--rule);border-radius:6px;background:var(--chip);color:var(--ink);text-decoration:none;line-height:1.35}
+.buy a:hover{border-color:var(--red)}
+.buy a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.buy a b{display:block;font-size:14px;color:var(--slate)}
+.buy a span{display:block;font-size:13px;color:var(--mute)}
+@media(max-width:420px){.det{padding-left:4px}.det dl{grid-template-columns:minmax(0,1fr)}.det dd{margin-bottom:6px}}
+html{scroll-padding-top:12px}
+.costs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.cbox{background:var(--panel);border-radius:6px;padding:18px clamp(14px,2.5vw,26px)}
+.cbox h3{font:600 17px Inter,sans-serif;margin:0}
+.cbox h4{font:600 15px Inter,sans-serif;margin:26px 0 10px;padding-top:16px;border-top:1px solid var(--rule)}
+.big{font:600 clamp(34px,5vw,48px)/1.05 "Source Serif 4",Georgia,serif;color:var(--red);margin:6px 0 16px}
+.crow{margin-bottom:10px}
+.crow p{display:flex;justify-content:space-between;gap:12px;margin:0 0 3px;font-size:15px}
+.crow b{font-weight:600;white-space:nowrap}
+.crow i{display:block;height:8px;border-radius:2px;background:var(--slate)}
+.crow small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.sum{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 0;padding-top:12px;border-top:2px solid var(--ink);font-size:16px}
+.sum b{color:var(--red);font-size:20px}
+.worst{margin:2px 0 0;font-size:14px;color:var(--ink)}
+li .worst b{display:inline;font-size:14px}
+.tbl{overflow-x:auto}
+table{width:100%;min-width:900px;border-collapse:collapse;font-size:14px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+thead th{font-weight:600;font-size:14px;border-bottom:2px solid var(--ink)}
+tbody td:first-child{font-weight:600;width:12em}
+th.o,td.o{background:color-mix(in srgb,var(--red) 9%,var(--bg))}
+th.o{color:var(--red)}
+.note a{color:var(--slate)}
+@media(max-width:600px){table{min-width:0;font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:2px solid var(--rule)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-weight:500}.stack td:first-child{padding-inline-start:0;width:auto;font-size:16px}.stack td:first-child::before{content:none}.stack td.o{padding:6px 8px 6px 8.5em;border-radius:4px}.stack td.o::before{margin-inline-start:-8em}}
+.hint{transition:opacity .4s}
+.hint.gone{opacity:0}
+@media(hover:none){.mouse{display:none}}@media(hover:hover){.touch{display:none}}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#cv:active{cursor:grabbing}
+#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;font:500 13px Inter,system-ui,sans-serif}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);padding:20px;text-align:center}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--stage) 80%,transparent);padding:4px 8px;border-radius:4px;pointer-events:none}
+.dims{position:absolute;right:12px;top:10px;font-size:13px;color:var(--ink);background:var(--chip);padding:5px 10px;border-radius:4px;pointer-events:none}
+aside{background:var(--panel);border-radius:6px;padding:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--chip);border-radius:6px;padding:4px;gap:4px;margin-bottom:14px}
+button{font:500 15px Inter,system-ui,sans-serif;color:var(--ink);background:var(--chip);border:1px solid var(--rule);border-radius:6px;min-height:44px;padding:8px 12px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.seg button{border:0;background:transparent}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.row button{flex:1 1 90px}
+.row button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+label{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px}
+input[type=range]{flex:1;accent-color:var(--red);height:44px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
+ul{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--rule)}
+li button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:10px 2px;min-height:44px}
+li button[aria-pressed=true]{background:var(--chip)}
+li b{display:block;font-weight:600;font-size:15px}
+li span{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.n{width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font:600 13px/24px Inter,sans-serif;text-align:center}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px}
+.bars div{margin-bottom:14px}
+.bars p{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between;gap:12px}
+.bars i{display:block;height:14px;border-radius:3px;background:var(--slate)}
+.bars i.r{background:var(--red)}
+.bars h3,.chg h3{font:600 17px Inter,sans-serif;margin:0 0 12px}
+.chg ol{margin:0;padding-left:20px}
+.chg li{margin-bottom:8px}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:12px}
+.key s{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--slate);vertical-align:-1px;margin-right:6px;text-decoration:none}
+.key s.r{background:var(--red)}
+.alt{background:var(--panel)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="tab"></div>
+  <div class="wrap">
+    <h1>Rehab band 3D model</h1>
+    <p class="lede">The motion-tracking band in two stages: a 3D-printed prototype built from ready-made boards, and the compact finished product on a custom circuit board. Drag to rotate, then pull it apart to see every part.</p>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap main">
+    <div id="stage">
+      <div id="load">Loading the 3D viewer…</div>
+      <canvas id="cv" aria-label="3D model of the band. Drag to rotate."></canvas>
+      <svg id="ov" aria-hidden="true"></svg>
+      <div class="dims" id="dims">About 40 × 30 × 19 mm</div>
+      <div class="hint"><span class="mouse">Drag to rotate · scroll to zoom · click a part</span><span class="touch">Drag to rotate · pinch to zoom · tap a part</span></div>
+      <div id="cap" hidden></div>
+    </div>
+    <div id="ctrl">
+      <div class="seg" role="group" aria-label="Version">
+        <button id="v-proto" aria-pressed="true">Prototype</button>
+        <button id="v-prod" aria-pressed="false">Product</button>
+      </div>
+      <div class="row">
+        <button id="b-asm" aria-pressed="true">Assembled</button>
+        <button id="b-exp" aria-pressed="false">Exploded</button>
+        <button id="b-play" aria-pressed="false">Play</button>
+      </div>
+    </div>
+    <div id="fine">
+      <label for="explode">Explode <input type="range" id="explode" min="0" max="100" value="0"></label>
+      <label for="spin"><input type="checkbox" id="spin" checked> Auto-rotate</label>
+      <button class="copy" id="copy">Copy link to the prototype</button>
+    </div>
+    <div id="parts">
+      <ul id="list" style="margin-top:0;border-top:0"></ul>
+      <p class="note">Tap any part to see its specifications and where to buy it. Prices are approximate, taken from Indian shop listings in December 2026, and change often. Some shops show a security check before the page opens.</p>
+      <p class="note">Shapes and proportions are close to the real parts but approximate. Wires are left out for clarity.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cost">
+  <div class="wrap">
+    <h2>Worst case, one prototype costs about ₹7,000 and the first product units about ₹9,100 each</h2>
+    <p class="lede" style="margin-bottom:22px">Every price is the highest we found at Indian shops in December 2026, plus shipping, GST and small parts, so real costs should come in lower. The product costs more per unit at first because small batches of custom boards are expensive; the price drops sharply once it is made in volume.</p>
+    <div class="costs">
+      <div class="cbox">
+        <h3>Prototype: one band</h3>
+        <p class="big" id="t-proto"></p>
+        <div id="c-proto"></div>
+        <h4>Building it, with spares and redesigns</h4>
+        <div id="c-proto2"></div>
+        <p class="sum">Prototype budget, worst case <b id="t-proto2"></b></p>
+      </div>
+      <div class="cbox">
+        <h3>Product: per unit, first batch of 10</h3>
+        <p class="big" id="t-prod"></p>
+        <div id="c-prod"></div>
+        <h4>Developing it, up to the first 10 units</h4>
+        <div id="c-prod2"></div>
+        <p class="sum">Product development, worst case <b id="t-prod2"></b></p>
+        <p class="note">Not included: injection moulds (₹1–5 lakh or more), certification (WPC, BIS, CDSCO) and a clinical study.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>The product is about a third the size of the prototype</h2>
+    <div class="cmp">
+      <div class="bars">
+        <div class="key"><span><s></s>Prototype</span><span><s class="r"></s>Product</span></div>
+        <div><p><span>Thickness</span><span>19 mm → 10 mm</span></p><i style="width:100%"></i><i class="r" style="width:53%;margin-top:4px"></i></div>
+        <div><p><span>Length</span><span>40 mm → 30 mm</span></p><i style="width:100%"></i><i class="r" style="width:75%;margin-top:4px"></i></div>
+        <div><p><span>Volume</span><span>about 23 cm³ → 7 cm³</span></p><i style="width:100%"></i><i class="r" style="width:32%;margin-top:4px"></i></div>
+      </div>
+      <div class="chg">
+        <h3>What changes from prototype to product</h3>
+        <ol>
+          <li>Four separate boards become one custom circuit board with the same chips.</li>
+          <li>The coin motor becomes an LRA motor for sharper, watch-like taps.</li>
+          <li>The open USB port becomes sealed pogo-pin charging, with a silicone seal against sweat.</li>
+          <li>The velcro strap becomes a clip-in silicone strap, so one pod moves between wrist, arm, thigh and shin.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="compare">
+  <div class="wrap">
+    <h2>Among the products we found, none combines one band, the patient’s own physio and an Indian price</h2>
+    <p class="lede" style="margin-bottom:20px">How our band compares with the rehab products already on the market. Facts about other products come from their public pages, manuals and news coverage; “not public” means we couldn’t find it.</p>
+    <div class="tbl">
+      <table class="stack">
+        <thead><tr><th>What we compared</th><th>Sword Health</th><th>Hinge Health</th><th>Zimmer Biomet mymobility</th><th>Ashva Fitknees (India)</th><th class="o">Our band</th></tr></thead>
+        <tbody id="cmp"></tbody>
+      </table>
+    </div>
+    <div class="cmp" style="margin-top:28px">
+      <div class="chg">
+        <h3>Where we are stronger</h3>
+        <ol>
+          <li>One band covers every body part; others use several sensors, a tablet or a camera setup.</li>
+          <li>Feedback is felt on the body the moment form slips, without watching a screen.</li>
+          <li>The patient’s own physio sets the exercises and records the correct rep.</li>
+          <li>Priced and built for India; the big players sell mainly in the US.</li>
+        </ol>
+      </div>
+      <div class="chg">
+        <h3>Where we are behind</h3>
+        <ol>
+          <li>No clinical evidence yet; Sword and Zimmer Biomet have published studies.</li>
+          <li>No exercise library or app built yet.</li>
+          <li>A small team against companies with large funding.</li>
+          <li>Medical device approval (CDSCO) still ahead.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="note">Sources: <a href="https://edge-content-cdn.swordhealth.com/DT_IFUPEU_08_b9efea6aef/DT_IFUPEU_08_b9efea6aef.pdf" target="_blank" rel="noopener">Sword instructions for use</a>, <a href="https://www.utahbusiness.com/?p=74813" target="_blank" rel="noopener">Utah Business on Sword</a>, <a href="https://meet.swordhealth.com/thrive/blueshield" target="_blank" rel="noopener">Sword via Highmark</a>, <a href="https://www.mobihealthnews.com/news/digital-physical-therapy-tool-improved-knee-patients-recovery" target="_blank" rel="noopener">MobiHealthNews on Sword studies</a>, <a href="https://research.contrary.com/company/hingehealth" target="_blank" rel="noopener">Contrary on Hinge Health</a>, <a href="https://hingehealth.com/" target="_blank" rel="noopener">Hinge Health</a>, <a href="https://www.zimmerbiomet.com/medical-professionals/zb-edge/mymobility.html" target="_blank" rel="noopener">Zimmer Biomet mymobility</a>, <a href="https://investor.zimmerbiomet.com/news-and-events/news/2022/11-05-2022-120028573" target="_blank" rel="noopener">Zimmer Biomet trial results</a>, <a href="https://www.yourstory.com/2021/08/hyderabad-based-startup-ashva-weatech-wearable-technology" target="_blank" rel="noopener">YourStory on Ashva</a>, <a href="https://www.indiascienceandtechnology.gov.in/node/187258" target="_blank" rel="noopener">India Science and Technology portal</a>.</p>
+  </div>
+</section>
+
+<script>
+{
+const H=['What we compared','Sword Health','Hinge Health','Zimmer Biomet mymobility','Ashva Fitknees (India)','Our band'];
+const R=[
+ ['How it senses movement','Wearable motion trackers (accelerometer, gyroscope, magnetometer); some newer kits use a tablet camera instead','Phone camera with computer vision (TrueMotion)','iPhone and Apple Watch; phone camera for range-of-motion checks','Four wireless sensors strapped to thighs and shins','One motion-sensor band worn on the body part being exercised'],
+ ['What the patient needs','Several trackers on straps plus a dedicated tablet','Their own phone, set up so the body stays in camera view','iPhone and Apple Watch','A clinic visit; the kit stays with the physio','One band plus their own phone'],
+ ['Body areas','Many: back, knee, shoulder and more','Many: back, knee, shoulder and more','Knee and hip replacement recovery','Knee only','Any: wrist, arm, thigh, shin or chest, by moving the band'],
+ ['Feedback while exercising','Real-time form corrections on the tablet; trackers have status lights only','Real-time feedback in the app','Exercise videos, reminders and progress tracking','Assessment reports: range of motion, strength, balance, gait','Vibration on the band the moment form slips, plus voice and angle guidance on the phone'],
+ ['Who sets the exercises','Sword’s own remote clinicians','Hinge’s own clinical team','The patient’s surgeon and care team','The physio, in the clinic','The patient’s own physio, who records the correct rep for that patient'],
+ ['Where it’s available','Mainly the US, through employers and insurers','Mainly the US, through employers and health plans','Hospitals that use Zimmer Biomet’s platform','India','Built for India first'],
+ ['Cost to the patient','Usually covered by employer or insurer','Usually covered by employer or health plan','Through the hospital; price not public','Not public','Aim: low cost; prototype about ₹7,000 worst case, first product units about ₹9,100 each'],
+ ['Sweat and water','Trackers must be kept away from water','Not applicable (phone)','Apple Watch is water resistant','Not public','Product aims for IP54: sweat and splashes'],
+ ['Clinical evidence','Published studies, mostly by company-affiliated researchers','Company-reported outcomes','401-patient randomised trial, company-sponsored','Government-funded (BIRAC); listed at technology readiness level 7–8','None yet; validation planned with a physio partner'],
+ ['Stage','On the market','On the market','On the market','On the market; no news found after 2023','Concept; prototype next']
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C={
+ proto:[['Seeed XIAO nRF52840 Sense',2150,'Robocraze regular price'],['BNO086 motion sensor board',2400,'Robocraze BNO085 Qwiic'],['DRV2605L haptic driver',750,'Adafruit via DigiKey, if the ₹200 SmartElex board is out of stock'],['3D-printed lid and base',400,''],['Strap',300,''],['Wires, headers, glue, heat-shrink',300,''],['LiPo battery, 200 mAh',150,''],['Coin vibration motor',70,''],['Slide switch',10,''],['Shipping from about 5 shops',500,'']],
+ proto2:[['Prototype band above',0,'proto'],['Spare BNO086 board',2400,'In case one is damaged while soldering'],['Spare XIAO board',2150,''],['3 more rounds of case prints',1200,''],['Soldering kit, if you don’t have one',1500,''],['Spare motor and battery',220,'']],
+ prod:[['Resin-printed cover and shell',1600,'Samples; moulded parts cost far less'],['Custom board, made and assembled',1500,'Your share of a 10-board order'],['nRF52840 module (MDBT50Q)',1320,''],['BNO086 motion sensor chip',1250,'ICM-45686 instead saves about ₹700'],['Import duty and GST on chips',760,'About 20%'],['MAX17048 battery gauge',630,''],['TPU strap sample',400,''],['Charger chip, LED, small parts',350,''],['Shipping, per unit',300,''],['DRV2605L haptic driver chip',260,''],['LRA vibration motor',250,''],['Magnetic charging connector',250,''],['Thin battery',150,''],['Silicone seal sample',100,'']],
+ prod2:[['3 board versions × 10 boards',182100,'About ₹6,070 per board with all chips'],['Freelance PCB designer',150000,''],['3 enclosure rounds × 10 sets',63000,'Cover, shell, seal and strap'],['Enclosure CAD design',50000,'If you hire someone'],['Test tools',20000,'Programmer, power meter, multimeter'],['Shipping and customs',20000,'']]
+};
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+const tot=a=>a.reduce((s,r)=>s+r[1],0);
+C.proto2[0][1]=tot(C.proto);
+const rows=a=>{const m=Math.max(...a.map(r=>r[1]));return a.map(r=>`<div class="crow"><p><span>${e(r[0])}</span><b>${inr(r[1])}</b></p><i style="width:${(r[1]/m*100).toFixed(1)}%"></i>${r[2]&&r[2]!=='proto'?`<small>${e(r[2])}</small>`:''}</div>`).join('')};
+for(const k in C)document.getElementById('c-'+k.replace('2','')+(k.endsWith('2')?'2':'')).innerHTML=rows(C[k]);
+const lakh=n=>'₹'+(n/100000).toFixed(2)+' lakh';
+document.getElementById('t-proto').textContent=inr(tot(C.proto));
+document.getElementById('t-proto2').textContent=inr(tot(C.proto2));
+document.getElementById('t-prod').textContent=inr(tot(C.prod))+' per unit';
+document.getElementById('t-prod2').textContent=lakh(tot(C.prod2));
+document.getElementById('cmp').innerHTML=R.map(r=>'<tr>'+r.map((c,i)=>`<td data-l="${e(H[i])}"${i===5?' class="o"':''}>${e(c)}</td>`).join('')+'</tr>').join('');
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const stage=$('#stage'),cv=$('#cv'),ov=$('#ov'),load=$('#load');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+if(!window.THREE||!THREE.OrbitControls){load.textContent='The 3D viewer could not load. Check your connection and reload the page.';}
+else{
+load.remove();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T=THREE;
+
+/* ---------- geometry helpers ---------- */
+const rr=(w,d,r)=>{const s=new T.Shape(),x=-w/2,y=-d/2;r=Math.max(.001,Math.min(r,w/2-.001,d/2-.001));
+  s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+d-r);s.absarc(x+w-r,y+d-r,r,0,Math.PI/2);
+  s.lineTo(x+r,y+d);s.absarc(x+r,y+d-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);return s};
+const ext=(shape,h,bev=0)=>{const g=new T.ExtrudeGeometry(shape,{depth:Math.max(.001,h-2*bev),bevelEnabled:bev>0,bevelThickness:bev,bevelSize:bev,bevelSegments:3,curveSegments:12});g.rotateX(-Math.PI/2);g.translate(0,bev,0);return g};
+const slab=(w,d,h,r,bev=0)=>ext(rr(w-2*bev,d-2*bev,r-bev),h,bev);
+const ring=(w,d,r,t,h)=>{const s=rr(w,d,r);s.holes.push(rr(w-2*t,d-2*t,r-t));return ext(s,h)};
+const box=(w,h,d)=>{const g=new T.BoxGeometry(w,h,d);g.translate(0,h/2,0);return g};
+const cyl=(r,h,seg=40)=>{const g=new T.CylinderGeometry(r,r,h,seg);g.translate(0,h/2,0);return g};
+const arrow=(w,l,h)=>{const s=new T.Shape();s.moveTo(0,l/2);s.lineTo(w/2,l/2-w*.55);s.lineTo(w*.18,l/2-w*.55);s.lineTo(w*.18,-l/2);s.lineTo(-w*.18,-l/2);s.lineTo(-w*.18,l/2-w*.55);s.lineTo(-w/2,l/2-w*.55);s.closePath();return ext(s,h)};
+const arc=(r,w,a0,len)=>{const g=new T.CylinderGeometry(r,r,w,96,1,true,a0,len);g.rotateZ(Math.PI/2);return g};
+
+/* ---------- materials ---------- */
+const S=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.6,metalness:0,...o});
+const M={
+  pla:S(0xeef0ec,{roughness:.92}),plaDark:S(0x2e6f8e,{roughness:.85}),
+  xiao:S(0x1f3557,{roughness:.55}),red:S(0xb3242c,{roughness:.55}),purple:S(0x4b3a78,{roughness:.55}),green:S(0x1d5e40,{roughness:.5}),
+  chip:S(0x16181b,{roughness:.45}),metal:S(0xc9ced3,{roughness:.32,metalness:.9}),gold:S(0xd3a640,{roughness:.3,metalness:1}),
+  white:S(0xf4f4f0,{roughness:.5}),pouch:S(0xbfc4c9,{roughness:.38,metalness:.65}),tape:S(0xe2a52a,{roughness:.6}),
+  wireR:S(0xd0312d),wireB:S(0x202225),velcro:S(0x2a2d31,{roughness:1}),velcro2:S(0x3a3e43,{roughness:1}),
+  shell:S(0x2b3036,{roughness:.42,metalness:.1}),
+  cover:new T.MeshPhysicalMaterial({color:0x2a2f35,roughness:.28,metalness:.1,clearcoat:1,clearcoatRoughness:.12}),
+  sil:S(0xe3120b,{roughness:.75}),grey:S(0xb9c2c8,{roughness:.6}),
+  glow:S(0xff4b3e,{emissive:0xff2a1a,emissiveIntensity:.9,roughness:.3}),
+  lens:S(0x0d0f11,{roughness:.2})
+};
+Object.values(M).forEach(m=>{m.color.convertSRGBToLinear();if(m.emissive)m.emissive.convertSRGBToLinear()});
+const add=(g,geo,mat,x=0,y=0,z=0,ry=0)=>{const m=new T.Mesh(geo,mat.clone());m.position.set(x,y,z);m.rotation.y=ry;m.castShadow=true;m.receiveShadow=true;g.add(m);return m};
+
+/* ---------- models ---------- */
+function makeModel(defs,cam){
+  const root=new T.Group(),parts=[];
+  defs.forEach(d=>{const g=new T.Group();d.build(g);root.add(g);g.userData.pi=parts.length;parts.push({...d,g})});
+  const limb=new T.Mesh(new T.CylinderGeometry(2.86,2.86,9,64,1,true).rotateZ(Math.PI/2),new T.MeshStandardMaterial({color:new T.Color(0xd9a487).convertSRGBToLinear(),transparent:true,opacity:.13,roughness:.8,depthWrite:false,side:T.DoubleSide}));
+  limb.position.y=-3.05;root.add(limb);
+  return {root,parts,limb,...cam};
+}
+const strap=(g,R,w,patch)=>{add(g,arc(R,w,0,Math.PI*2),patch.outer).material.side=T.DoubleSide;add(g,arc(R-.12,w,0,Math.PI*2),patch.inner).material.side=T.DoubleSide;
+  if(patch.p)add(g,arc(R+.03,w*.96,-Math.PI/2-.7,1.4),patch.p).material.side=T.DoubleSide};
+
+const proto=makeModel([
+  {name:'3D-printed lid',note:'PLA lid with an LED window and an arrow showing which way to wear it',a:[0,1.6,0],e:[0,7.7,0],anc:[1.5,.25,-1],build:g=>{
+    add(g,slab(3,4,.25,.5,.05),M.pla);add(g,cyl(.14,.02),M.lens,.75,.25,1.3);add(g,arrow(.6,.9,.03),M.plaDark,0,.25,-.3);}},
+  {name:'Seeed XIAO nRF52840 Sense',note:'Main board: processor, Bluetooth, built-in motion sensor and battery charger. 21 × 17.5 mm',a:[0,1.12,.6],e:[0,6.3,.6],anc:[.88,.1,-.3],build:g=>{
+    add(g,slab(1.75,2.1,.1,.12),M.xiao);add(g,slab(1.2,1.25,.22,.05),M.metal,0,.1,-.25);add(g,slab(.9,.72,.32,.16,.02),M.metal,0,.1,.85);
+    for(let i=0;i<7;i++){const z=-.9+i*.3;add(g,box(.12,.105,.16),M.gold,.83,0,z);add(g,box(.12,.105,.16),M.gold,-.83,0,z)}
+    add(g,box(.14,.06,.14),M.white,.5,.1,.42);}},
+  {name:'BNO086 motion sensor board',note:'Works out orientation on the chip and sends clean angles',a:[0,.75,-.75],e:[0,5.0,-.75],anc:[1,.1,0],build:g=>{
+    add(g,slab(2,1.8,.1,.1),M.red);add(g,box(.52,.1,.4),M.chip,0,.1,0);add(g,box(.42,.24,.3),M.white,.6,.1,-.7);add(g,box(.42,.24,.3),M.white,-.6,.1,.7);
+    for(let i=0;i<6;i++)add(g,cyl(.05,.105,12),M.gold,-.65+i*.26,0,-.75);}},
+  {name:'DRV2605L haptic driver',note:'Drives the motor with different buzz patterns',a:[0,.75,1],e:[0,3.95,1],anc:[.7,.1,.2],build:g=>{
+    add(g,slab(1.4,1.3,.1,.1),M.purple);add(g,box(.3,.08,.3),M.chip,0,.1,0);for(let i=0;i<5;i++)add(g,cyl(.05,.105,12),M.gold,-.5+i*.25,0,-.5);}},
+  {name:'Coin vibration motor',note:'10 mm disc that buzzes when the form is wrong',a:[.6,.2,1.25],e:[.6,2.95,1.25],anc:[.45,.13,0],build:g=>{
+    add(g,cyl(.45,.27),M.metal);add(g,box(.04,.04,.5),M.wireR,-.1,.12,-.6);add(g,box(.04,.04,.5),M.wireB,.05,.12,-.6);}},
+  {name:'Slide switch',note:'Turns the band on and off',a:[-.85,.2,1.35],e:[-.85,2.95,1.35],anc:[-.3,.2,0],build:g=>{
+    add(g,box(.6,.3,.35),M.chip);add(g,box(.14,.18,.12),M.white,.08,.3,0);}},
+  {name:'LiPo battery, 150–300 mAh',note:'3.7 V; charges through the XIAO’s USB-C port',a:[0,.2,-.45],e:[0,1.9,-.45],anc:[1.1,.2,-.4],build:g=>{
+    add(g,slab(2.2,2.4,.4,.08,.03),M.pouch);add(g,box(2.0,.42,.32),M.tape,0,-.01,1.1);add(g,box(.05,.05,.4),M.wireR,-.2,.2,1.4);add(g,box(.05,.05,.4),M.wireB,.2,.2,1.4);}},
+  {name:'3D-printed base',note:'Holds the boards; the strap threads through loops underneath',a:[0,0,0],e:[0,0,0],anc:[1.5,.8,1],build:g=>{
+    add(g,ring(3,4,.5,.2,1.6),M.pla);add(g,slab(3,4,.2,.5),M.pla);
+    [-1.55,1.55].forEach(z=>{add(g,box(2.5,.12,.3),M.pla,0,-.24,z);add(g,box(.16,.24,.3),M.pla,1.17,-.24,z);add(g,box(.16,.24,.3),M.pla,-1.17,-.24,z)});}},
+  {name:'Elastic velcro strap',note:'Comes in lengths for wrist, arm, thigh and shin',a:[0,-3,0],e:[0,-4.1,0],anc:[1.15,0,2.97],build:g=>strap(g,3,2.3,{outer:M.velcro,inner:M.velcro2,p:M.velcro2})}
+],{cA:-.8,dA:17,cE:2.4,dE:22.5,dims:'About 40 × 30 × 19 mm'});
+
+const prod=makeModel([
+  {name:'Top cover',note:'Glossy sealed shell with a raised arrow showing which way to wear it',a:[0,.65,0],e:[0,6.4,0],anc:[1.2,.2,-.6],build:g=>{
+    add(g,slab(2.4,3,.32,.75,.12),M.cover);add(g,arrow(.45,.7,.025),M.grey,0,.32,-.15);}},
+  {name:'Status light',note:'Light pipe over the LED: charging, connected, low battery',a:[.7,.62,1.0],e:[.7,5.65,1.0],anc:[.07,.36,0],build:g=>{add(g,cyl(.08,.36,24),M.glow)}},
+  {name:'Silicone seal',note:'Keeps out sweat and splashes; aim for IP54 or better',a:[0,.6,0],e:[0,5.0,0],anc:[1.16,.05,.4],build:g=>{add(g,ring(2.34,2.94,.72,.1,.05),M.sil)}},
+  {name:'Custom circuit board',note:'nRF52840 module, motion sensor (BNO086 or ICM-45686), charger, battery gauge and haptic driver on one board',a:[0,.44,0],e:[0,4.0,0],anc:[1.05,.08,-.3],build:g=>{
+    add(g,slab(2.1,2.7,.08,.6),M.green);add(g,slab(1.0,1.2,.12,.04),M.metal,0,.08,.3);add(g,slab(1.0,.42,.05,.04),M.chip,0,.08,1.08);
+    [[-.6,-.8,.3,.25],[.45,-.85,.26,.26],[-.05,-.95,.2,.2],[-.6,-.35,.3,.3]].forEach(c=>add(g,box(c[2],.07,c[3]),M.chip,c[0],.08,c[1]));
+    add(g,box(.12,.05,.12),M.white,.7,.08,1.0);}},
+  {name:'LRA vibration motor',note:'Sharper, watch-like taps for feedback',a:[0,.12,.95],e:[0,3.0,.95],anc:[.4,.12,0],build:g=>{add(g,cyl(.4,.25),M.metal);add(g,cyl(.3,.02),M.chip,0,.25,0)}},
+  {name:'Thin LiPo battery',note:'About 150 mAh, shaped to fit the shell',a:[0,.12,-.45],e:[0,2.1,-.45],anc:[.95,.15,-.4],build:g=>{add(g,slab(1.9,1.8,.3,.25,.03),M.pouch)}},
+  {name:'Bottom shell',note:'Magnetic pogo-pin charging contacts underneath, so there is no open port',a:[0,0,0],e:[0,0,0],anc:[1.2,.4,.8],build:g=>{
+    add(g,ring(2.4,3,.75,.12,.65),M.shell);add(g,slab(2.4,3,.12,.75),M.shell);add(g,cyl(.09,.04,24),M.gold,0,-.03,-.3);add(g,cyl(.09,.04,24),M.gold,0,-.03,.3);}},
+  {name:'Clip-in silicone strap',note:'The pod clicks in and out, so one pod fits a strap for each body part',a:[0,0,0],e:[0,-1.3,0],anc:[1.15,-3.06,2.97],build:g=>{
+    add(g,ring(2.78,3.38,.9,.18,.5),M.sil,0,.05,0);add(g,ring(2.78,3.38,.9,.4,.06),M.sil,0,-.06,0);
+    const s=new T.Group();s.position.y=-3.06;strap(s,3,2.0,{outer:M.sil,inner:M.sil});g.add(s);}}
+],{cA:-.8,dA:15,cE:2.2,dE:19,dims:'Target about 30 × 24 × 10 mm'});
+
+/* ---------- specs + where to buy ---------- */
+const robu=q=>['Robu.in search','https://robu.in/?s='+encodeURIComponent(q).replace(/%20/g,'+')+'&post_type=product','Backup if a product link has moved'];
+const PRINT=[['Robu.in 3D printing','https://robu.in/?p=901845','Upload STL, instant quote; PLA, PETG, TPU'],['ThinkRobotics','https://thinkrobotics.com/pages/3d-printing-services','Upload design, instant quote'],['Zbotic','https://zbotic.in/3d-printing-service-india/','PLA, PETG, TPU; free shipping over ₹999']];
+const PINFO=[
+ {spec:[['Material','PLA for first tests; PETG resists sweat better'],['Size','40 × 30 × 2.5 mm'],['Details','LED window, raised arrow showing wearing direction'],['Print settings','0.2 mm layers, about 3–5 g of plastic']],price:'About ₹50–150 per print, depending on the service',buy:PRINT},
+ {spec:[['Processor','Nordic nRF52840, Arm Cortex-M4F, 64 MHz'],['Wireless','Bluetooth Low Energy 5, onboard antenna'],['Motion sensor','LSM6DS3TR-C, 6-axis, built in'],['Extras','PDM microphone, RGB LED'],['Battery charging','Built in (BQ25101), 50 or 100 mA'],['Size','21 × 17.5 mm, USB-C'],['Sleep current','About 5 µA (Seeed figure)'],['Programming','Arduino, MicroPython, CircuitPython']],price:'About ₹1,500–2,150',
+  buy:[['Robocraze','https://robocraze.com/products/seeed-studio-xiao-nordic-nrf52840-sense-module','Single board; check stock'],['Robocraze, 3-pack','https://robocraze.com/products/seeed-studio-xiao-nrf52840-sense-board-3-pack','About ₹5,500 for 3'],['Evelta','https://evelta.com/seeed-studio-xiao-nrf52840-sense-xiao-ble-sense/','Indian distributor'],['DigiKey India','https://www.digikey.in/en/products/detail/seeed-technology-co-ltd/102010469/16652896?cur=INR','Ships from abroad'],robu('xiao nrf52840 sense'),['Seeed wiki (setup guide)','https://wiki.seeedstudio.com/XIAO_BLE/','Getting started, pinout']]},
+ {spec:[['Chip','CEVA BNO086 (BNO085 works the same)'],['Sensors','9-axis: accelerometer, gyroscope, magnetometer'],['Output','Ready-made orientation (quaternions, rotation vector)'],['Accuracy','About 2° static rotation error (vendor figure)'],['Interface','I2C, SPI or UART'],['Supply','3.3 V']],price:'About ₹2,100–2,400',
+  buy:[['Robocraze, 7Semi BNO086 mini','https://robocraze.com/products/7semi-bno086-imu-mini-breakout-board-for-robotics','About ₹2,180; small size suits the case'],['Robocraze, BNO086 Qwiic','https://robocraze.com/products/bno086-vr-imu-9-dof-orientation-qwiic-fusion-breakout-7semi','About ₹2,290'],['Robocraze, BNO085 nano','https://robocraze.com/products/bno085-9-dof-orientation-imu-sensor-fusion-nano-breakout-board','About ₹2,090'],['SparkFun BNO086','https://www.sparkfun.com/sparkfun-vr-imu-breakout-bno086-qwiic.html','US import, $34.95'],robu('bno085')]},
+ {spec:[['Chip','Texas Instruments DRV2605L'],['Motors','Drives both coin (ERM) and LRA motors'],['Effects','123 built-in vibration patterns'],['Interface','I2C, address 0x5A'],['Supply','2–5.2 V']],price:'About ₹160–200',
+  buy:[['Robu.in, SmartElex','https://robu.in/product/smartelex-haptic-motor-driver-drv2605l/','Listed in stock'],['Robocraze, SmartElex','https://robocraze.com/products/smartelex-drv2605l-haptic-motor-driver','About ₹157; check stock'],['DigiKey India, Adafruit','https://www.digikey.in/en/products/detail/adafruit-industries-llc/2305/5356831','About ₹740; long lead time'],robu('drv2605l')]},
+ {spec:[['Type','ERM coin motor (spinning weight)'],['Size','10 mm diameter, 3.4 mm thick'],['Voltage','3 V rated, starts at 2.3 V'],['Current','About 80–120 mA'],['Speed','About 10,000 RPM'],['Mounting','Adhesive back, glue to the case floor']],price:'About ₹55–70',
+  buy:[['Robu.in','https://robu.in/product/erm-coin-vibration-motor-d10mm-w-3-4mm/','About ₹53'],['Robocraze','https://robocraze.com/products/coin-type-micro-vibration-motor','3–4 V, 9,000 RPM'],['Probots','https://probots.co.in/mini-vibration-motor-round-coin-button-type-10mm.html','About ₹69'],robu('coin vibration motor')]},
+ {spec:[['Model','SS-12D00, single-pole two-way (SPDT)'],['Pins','3, through-hole'],['Rating','0.3–0.5 A at up to 50 V DC (varies by seller)'],['Use','Cuts battery power when the band is off']],price:'Under ₹10',
+  buy:[['Robu.in','https://robu.in/?p=1883688','About ₹2'],['Robocraze','https://robocraze.com/products/slide-switch-3-pin-2-way-spdt','3-pin SPDT'],robu('ss-12d00 slide switch')]},
+ {spec:[['Type','Lithium polymer, 402030 size'],['Capacity','200 mAh (150–300 mAh all fit)'],['Voltage','3.7 V nominal, 4.2 V fully charged'],['Size','30 × 20 × 4 mm'],['Charging','Through the XIAO’s USB-C, about 2–4 hours'],['Safety','Buy one with a protection circuit; below 2.7 V the cell can be ruined']],price:'About ₹80–150',
+  buy:[['Hubtronics','https://hubtronics.in/battery-cells/402030-3.7v-200mah-lipo-battery','402030, about ₹77'],['Robocraze','https://robocraze.com/products/3-7v-200-mah-lipo-rechargeable-battery','3.7 V 200 mAh'],robu('3.7v 200mah lipo')]},
+ {spec:[['Material','PLA for tests; PETG for daily wear'],['Size','40 × 30 × 16 mm outside, 2 mm walls'],['Strap loops','Two bars underneath for a 25 mm strap'],['Inside','Room for boards, battery, motor and switch']],price:'About ₹100–250 per print',buy:PRINT},
+ {spec:[['Type','Elastic hook-and-loop strap with buckle'],['Width','25 mm'],['Lengths','About 20 cm wrist, 35 cm upper arm, 50 cm thigh'],['Tip','Wear over a thin sleeve if the skin gets irritated']],price:'About ₹50–300',
+  buy:[['Amazon.in search','https://www.amazon.in/s?k=elastic+velcro+strap+25mm+buckle','Many options'],['IndiaMART, 25 mm strap','https://m.indiamart.com/proddetail/welar-adjustable-nylon-hook-and-loop-file-strap-25mm-width-23378120955.html','Bulk supplier'],robu('velcro strap')]}
+];
+const DIGI=q=>['DigiKey India search','https://www.digikey.in/en/products/result?keywords='+encodeURIComponent(q),'Parts for a custom board'];
+const DINFO=[
+ {spec:[['Material','PC/ABS or nylon; glossy, sweat-resistant'],['Size','30 × 24 × 3 mm'],['Samples','Resin 3D printing looks close to the final part'],['Production','Injection moulding once the design is final']],price:'Samples about ₹300–800; moulds cost ₹1–5 lakh or more',made:'Custom part: you design it in CAD and have it made',buy:PRINT},
+ {spec:[['Parts','Tiny RGB LED on the board + clear light pipe in the cover'],['Signals','Charging, connected, low battery'],['LED size','0603 or 0402 surface-mount']],price:'About ₹10–60',buy:[DIGI('light pipe round'),DIGI('RGB LED 0603')]},
+ {spec:[['Material','Silicone rubber'],['Job','Seals cover to shell against sweat and splashes'],['Target','IP54 or better'],['Samples','Cut from silicone sheet or 3D print in TPU']],price:'Under ₹20 each in production',made:'Custom part: moulded to the shell’s exact shape',buy:[PRINT[2]]},
+ {spec:[['Size','About 21 × 27 mm, 4-layer board'],['Bluetooth module','Raytac MDBT50Q-1MV2 (nRF52840, pre-certified)'],['Motion sensor','BNO086, or ICM-45686 for lower cost'],['Charger','TI BQ25101'],['Battery gauge','MAX17048 (battery % in the app)'],['Haptic driver','TI DRV2605L chip'],['Made by','JLCPCB, PCBWay or Lion Circuits (India), assembled']],price:'About ₹1,500–3,000 per board to make and assemble, plus the chips',
+  buy:[['The Engineer Store, MDBT50Q','https://www.theengineerstore.in/products/mdbt50q-1mv2-nrf52840-based-ble-module','nRF52840 module, India'],['DigiKey India, ICM-45686','https://www.digikey.in/en/products/detail/tdk-invensense/ICM-45686/24374985','About ₹520'],['Mouser India, BNO086 chip','https://www.mouser.in/c/semiconductors/sensor-ics/?m=CEVA','About ₹1,250'],['Evelta, MAX17048','https://evelta.com/max17048g-t10-battery-management-3a-1-cell-2-cell-fuel-gauge-ic-tdfn-8','About ₹510'],['Evelta, DRV2605L chip','https://evelta.com/drv2605ldgsr-motor-driver-power-mosfet-ic-i2c-vssop-10/','About ₹120'],DIGI('BQ25101'),['Lion Circuits','https://www.lioncircuits.com','Indian PCB maker and assembly'],['JLCPCB','https://jlcpcb.com','PCB maker and assembly, ships to India']]},
+ {spec:[['Type','LRA coin motor (moves a mass up and down)'],['Size','8 mm diameter, about 3 mm thick'],['Drive','AC around 1.8 V rms, about 235 Hz; the DRV2605L handles this'],['Current','About 75–80 mA'],['Feel','Sharp, quick taps like a smartwatch']],price:'About ₹130–250',
+  buy:[['Robu.in','https://robu.in/?p=1358111','8 mm LRA, 3.2 mm thick'],['Tenettech','https://www.tenettech.com/product/linear-coin-vibration-motor-8-mm-dia-3-2mm-thickness','Same motor, about ₹129'],['DigiKey India, INEED','https://www.digikey.in/en/products/detail/ineed-motor/LRA0825BC-0167F/21840080','8 × 2.5 mm LRA'],robu('lra vibration motor')]},
+ {spec:[['Type','Thin lithium polymer, with protection circuit'],['Capacity','About 150 mAh'],['Size','About 30 × 20 × 3 mm, or a custom shape'],['Production','Order custom cells from a battery maker; lithium batteries likely need BIS approval in India']],price:'About ₹80–150 for samples',
+  buy:[['Hubtronics','https://hubtronics.in/battery-cells/402030-3.7v-200mah-lipo-battery','402030 for samples'],robu('lipo 150mah')]},
+ {spec:[['Material','Same as the cover'],['Size','30 × 24 × 6.5 mm'],['Charging','2-pin magnetic pogo connector, 5 V 1 A'],['Why','No open USB port, so the pod can be sealed']],price:'Shell like the cover; pogo connector about ₹150–250',
+  buy:[['Probots, magnetic pogo pair','https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-circular-polarised-connector-male-female.html','About ₹249, with cable side'],['DigiKey India, Attend 303C','https://www.digikey.in/en/products/detail/attend-technology/303C-281220-40-02/26236327','Surface-mount magnetic contact'],PRINT[0]]},
+ {spec:[['Material','Medical-grade silicone'],['Width','20 mm'],['Design','Frame holds the pod; pod clicks in and out'],['Sizes','Wrist, upper arm, thigh and shin lengths'],['Samples','3D print in TPU before paying for a silicone mould']],price:'TPU samples about ₹150–400',made:'Custom part: moulded silicone in production',buy:[PRINT[1],PRINT[2]]}
+];
+proto.parts.forEach((p,i)=>Object.assign(p,PINFO[i]));prod.parts.forEach((p,i)=>Object.assign(p,DINFO[i]));
+[150,2150,2400,750,70,10,150,250,300].forEach((w,i)=>proto.parts[i].worst=w);
+[800,60,100,6070,250,150,1050,400].forEach((w,i)=>prod.parts[i].worst=w);
+prod.parts[3].worstNote='board plus all chips, duty and GST';prod.parts[6].worstNote='shell plus charging connector';prod.parts[2].worstNote='sample';prod.parts[7].worstNote='TPU sample';
+
+/* ---------- scene ---------- */
+const renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.outputEncoding=T.sRGBEncoding;
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+const scene=new T.Scene();
+const camera=new T.PerspectiveCamera(35,1,.1,200);camera.position.set(9,8.5,11);
+scene.add(new T.HemisphereLight(0xffffff,0x9aa6ad,.75));
+const key=new T.DirectionalLight(0xffffff,1.1);key.position.set(6,14,8);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+Object.assign(key.shadow.camera,{left:-9,right:9,top:12,bottom:-9,near:1,far:40});key.shadow.bias=-.0005;scene.add(key);
+const fill=new T.DirectionalLight(0xdfe8ff,.35);fill.position.set(-8,4,-6);scene.add(fill);
+const ground=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:.12}));ground.rotation.x=-Math.PI/2;ground.position.y=-6.6;ground.receiveShadow=true;scene.add(ground);
+scene.add(proto.root,prod.root);prod.root.visible=false;
+
+const controls=new T.OrbitControls(camera,cv);
+Object.assign(controls,{enableZoom:false,enablePan:false,enableDamping:true,dampingFactor:.08,autoRotate:!reduce,autoRotateSpeed:1.2,minPolarAngle:.15,maxPolarAngle:Math.PI-.15});
+
+/* ---------- state + UI ---------- */
+const MODELS={proto,prod};
+let cur='proto',t=0,goal=0,play=false,swap=0,zoom=1,sel=-1,prev=performance.now();
+const slider=$('#explode'),list=$('#list'),spin=$('#spin');
+spin.checked=!reduce;
+const lerp=(a,b,k)=>a+(b-a)*k,ease=k=>k<.5?2*k*k:1-((-2*k+2)**2)/2;
+
+function renderList(){
+  list.innerHTML=MODELS[cur].parts.map((p,i)=>`<li id="part-${i}"><button data-i="${i}" aria-pressed="${i===sel}" aria-expanded="${i===sel}" aria-controls="det-${i}"><span class="n">${i+1}</span><span><b>${esc(p.name)}</b><span>${esc(p.note)}</span></span></button>
+    <div class="det" id="det-${i}"${i===sel?'':' hidden'}>
+      <h4>Specifications</h4><dl>${p.spec.map(s=>`<dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd>`).join('')}</dl>
+      <p class="price">${esc(p.price)}</p><p class="worst">Worst case: <b>₹${p.worst.toLocaleString('en-IN')}</b>${p.worstNote?' ('+esc(p.worstNote)+')':''}</p>${p.made?`<p class="made">${esc(p.made)}</p>`:''}
+      <h4>Where to get it</h4><div class="buy">${p.buy.map(b=>`<a href="${esc(b[1])}" target="_blank" rel="noopener"><b>${esc(b[0])}</b><span>${esc(b[2])}</span></a>`).join('')}</div>
+    </div></li>`).join('');
+}
+function select(i){
+  sel=(i===sel)?-1:i;
+  MODELS[cur].parts.forEach((p,j)=>p.g.traverse(o=>{if(o.isMesh&&o.material.emissive&&!o.material.userData.glow){o.material.emissive.setHex(j===sel?0xe3120b:0);o.material.emissiveIntensity=j===sel?.35:1}}));
+  list.querySelectorAll('button[data-i]').forEach(b=>{const on=+b.dataset.i===sel;b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-expanded',String(on));$('#det-'+b.dataset.i).hidden=!on});
+  const cap=$('#cap');
+  if(sel<0)cap.hidden=true;
+  else{const p=MODELS[cur].parts[sel];cap.innerHTML=`<b>${sel+1}. ${esc(p.name)}</b>${esc(p.note)}<button id="more">Specs and where to buy</button>`;cap.hidden=false;$('.hint').classList.add('gone');
+    $('#more').onclick=()=>$('#part-'+sel).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+}
+prod.parts[1].g.traverse(o=>{if(o.isMesh)o.material.userData.glow=true});
+let top=false;try{top=window.top===window}catch(err){}
+const LINK=top&&/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://claude.ai/artifact/KV31aGLaLkre4E2xRf9Vep';
+const NAMES={proto:'prototype',prod:'product'};
+function setVersion(v,quiet){
+  if(sel>=0)select(sel);cur=v;proto.root.visible=v==='proto';prod.root.visible=v==='prod';
+  $('#v-proto').setAttribute('aria-pressed',String(v==='proto'));$('#v-prod').setAttribute('aria-pressed',String(v==='prod'));
+  $('#dims').textContent=MODELS[v].dims;$('#copy').textContent='Copy link to the '+NAMES[v];renderList();
+  if(!quiet&&location.hash.slice(1)!==NAMES[v])location.hash=NAMES[v];
+}
+const fromHash=()=>location.hash.slice(1)==='product'?'prod':'proto';
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!=='prototype'&&h!=='product')return;const v=fromHash();if(v!==cur)setVersion(v)});
+$('#copy').onclick=async()=>{const b=$('#copy'),url=LINK+'#'+NAMES[cur];
+  try{await navigator.clipboard.writeText(url);b.textContent='Link copied'}catch(err){b.textContent=url}
+  setTimeout(()=>{b.textContent='Copy link to the '+NAMES[cur]},2500)};
+function setGoal(g,stop=true){goal=g;if(stop){play=false;$('#b-play').setAttribute('aria-pressed','false');$('#b-play').textContent='Play'}
+  if(reduce)t=g;syncBtns();}
+function syncBtns(){$('#b-asm').setAttribute('aria-pressed',String(goal===0&&!play));$('#b-exp').setAttribute('aria-pressed',String(goal===1&&!play))}
+$('#v-proto').onclick=()=>setVersion('proto');$('#v-prod').onclick=()=>setVersion('prod');
+$('#b-asm').onclick=()=>setGoal(0);$('#b-exp').onclick=()=>setGoal(1);
+$('#b-play').onclick=()=>{play=!play;$('#b-play').setAttribute('aria-pressed',String(play));$('#b-play').textContent=play?'Pause':'Play';if(play){goal=goal>.5?0:1;swap=performance.now()}syncBtns()};
+slider.oninput=()=>{t=goal=slider.value/100;play=false;$('#b-play').setAttribute('aria-pressed','false');$('#b-play').textContent='Play';syncBtns()};
+spin.onchange=()=>{controls.autoRotate=spin.checked};
+list.onclick=e=>{const b=e.target.closest('button[data-i]');if(b)select(+b.dataset.i)};
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(1.8,Math.max(.35,zoom*Math.exp(e.deltaY*.0012)))},{passive:false});
+let pinch=0;
+cv.addEventListener('touchstart',e=>{if(e.touches.length===2)pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)},{passive:true});
+cv.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinch){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoom=Math.min(1.8,Math.max(.35,zoom*pinch/d));pinch=d}},{passive:true});
+const ray=new T.Raycaster(),ptr=new T.Vector2();let down=null;
+cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];$('.hint').classList.add('gone')});
+cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const r=cv.getBoundingClientRect();
+  ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ptr,camera);
+  const hit=ray.intersectObjects(MODELS[cur].parts.map(p=>p.g),true)[0];if(!hit)return;let o=hit.object;while(o&&o.userData.pi===undefined)o=o.parent;if(o)select(o.userData.pi)});
+
+const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();ov.setAttribute('viewBox',`0 0 ${w} ${h}`)};
+const ro=new ResizeObserver(resize);ro.observe(stage);resize();
+
+/* ---------- callouts ---------- */
+const v3=new T.Vector3();
+function labels(e){
+  const w=stage.clientWidth,h=stage.clientHeight,M2=MODELS[cur],wide=w>640;
+  const op=Math.max(0,Math.min(1,(e-.35)/.45));
+  if(op===0&&sel<0){ov.innerHTML='';return}
+  const pts=M2.parts.map((p,i)=>{v3.set(...p.anc);p.g.localToWorld(v3);v3.project(camera);return {i,x:(v3.x+1)/2*w,y:(1-v3.y)/2*h,name:p.name,o:op>0?op:(i===sel?1:0)}}).filter(p=>p.o>0);
+  let out='';
+  if(wide){
+    [0,1].forEach(side=>{
+      const g=pts.filter(p=>(p.x>w/2?1:0)===side).sort((a,b)=>a.y-b.y);let last=-1e9;
+      g.forEach(p=>{p.ly=Math.max(p.y,last+26,18);last=p.ly});
+      let over=last-(h-40);if(over>0)for(let k=g.length-1;k>=0;k--){g[k].ly-=over;if(k>0&&g[k].ly-g[k-1].ly>=26)over=0;else over=Math.max(0,over)}
+      g.forEach(p=>{const tx=side?w-14:14,lw=p.name.length*7.1+10,ex=side?w-14-lw:14+lw,hl=p.i===sel;
+        out+=`<g opacity="${p.o.toFixed(2)}"><polyline points="${p.x},${p.y} ${(p.x+ex)/2},${p.ly} ${ex},${p.ly}" fill="none" stroke="${hl?'var(--red)':'var(--mute)'}" stroke-width="1"/>`+
+        `<text x="${tx}" y="${p.ly+4}" text-anchor="${side?'end':'start'}" fill="${hl?'var(--red)':'var(--ink)'}" font-weight="${hl?600:500}">${esc(p.name)}</text></g>`});
+    });
+  }
+  pts.forEach(p=>{out+=`<g opacity="${p.o.toFixed(2)}"><circle cx="${p.x}" cy="${p.y}" r="11" fill="var(--red)" stroke="var(--stage)" stroke-width="2"/><text x="${p.x}" y="${p.y+4.5}" text-anchor="middle" fill="#fff" font-weight="600">${p.i+1}</text></g>`});
+  ov.innerHTML=out;
+}
+
+/* ---------- loop ---------- */
+const dir=new T.Vector3();
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.05,(now-prev)/1000);prev=now;
+  if(play&&now-swap>2800){goal=goal>.5?0:1;swap=now}
+  t+=(goal-t)*Math.min(1,dt*2.6);if(Math.abs(goal-t)<.0015)t=goal;
+  if(document.activeElement!==slider)slider.value=Math.round(t*100);
+  const m=MODELS[cur],e=ease(t);
+  m.parts.forEach(p=>p.g.position.set(lerp(p.a[0],p.e[0],e),lerp(p.a[1],p.e[1],e),lerp(p.a[2],p.e[2],e)));
+  m.limb.material.opacity=.13*(1-e);m.limb.visible=e<.98;
+  dir.copy(camera.position).sub(controls.target).normalize();
+  controls.target.set(0,lerp(m.cA,m.cE,e),0);
+  camera.position.copy(controls.target).addScaledVector(dir,lerp(m.dA,m.dE,e)*zoom);
+  controls.update();renderer.render(scene,camera);labels(e);
+}
+setVersion(fromHash(),true);requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
